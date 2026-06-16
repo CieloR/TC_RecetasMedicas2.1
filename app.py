@@ -22,8 +22,8 @@ def index():
             return redirect(request.url)
             
         if file and file.filename.endswith('.html'):
-            # Guardamos temporalmente el archivo subido
-            ruta_temporal = os.path.join(os.getcwd(), 'temp_receta.html')
+            # Usar la carpeta /tmp obligatoriamente
+            ruta_temporal = os.path.join('/tmp', 'temp_receta.html')
             file.save(ruta_temporal)
             
             try:
